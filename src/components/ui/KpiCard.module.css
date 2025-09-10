@@ -1,0 +1,5 @@
+﻿.wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.label{color:var(--ink-weak);font-size:12px;font-weight:500}
+.value{font-size:24px;font-weight:700;letter-spacing:-0.02em}
+.deltaPos{color:#16a34a;font-size:12px}
+.deltaNeg{color:#dc2626;font-size:12px}

@@ -1,0 +1,5 @@
+﻿.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;font-weight:500;border:1px solid transparent;cursor:pointer}
+.primary{background:var(--primary-1);color:#fff}.primary:hover{filter:brightness(1.05)}
+.secondary{background:var(--surface);color:var(--primary-1);border-color:var(--primary-1)} .secondary:hover{background:var(--surface-2)}
+.tertiary{background:transparent;color:var(--primary-1);text-decoration:underline}
+.block{width:100%}

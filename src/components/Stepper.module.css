@@ -1,0 +1,35 @@
+﻿.wrap{
+  display:grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  gap:10px; margin: 0 0 16px 0; padding:0; list-style:none;
+}
+.item{
+  display:flex; align-items:center; gap:10px;
+  background: var(--surface); border:1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px;
+}
+.bullet{
+  width:26px; height:26px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; border:1px solid var(--line);
+  background: var(--surface-2); color: var(--ink);
+}
+.label{ font-size: 14px; font-weight: 600; color: var(--ink-weak) }
+
+/* estados */
+.done .bullet{ background: #16a34a22; border-color: #16a34a55; }
+.done .label{ color: var(--ink); }
+.active{ outline: 2px solid var(--primary-3); }
+.active .bullet{
+  background: var(--primary-3); color:#001014; border-color: var(--primary-3);
+}
+.todo .bullet{ opacity: .7 }
+.todo .label{ opacity: .8 }
+
+/* mobile: vira carrossel horizontal */
+@media (max-width: 640px) {
+  .wrap{
+    display:flex; overflow:auto; gap:8px; padding-bottom:6px;
+    scrollbar-width: thin;
+  }
+  .item{ flex: 0 0 auto; min-width: 220px; }
+}

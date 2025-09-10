@@ -1,0 +1,21 @@
+import { createSupabaseServerReadOnly } from "@/lib/supabaseServer";
+
+export default async function SettingsPage() {
+  // ✅ helper async precisa de await em Next 15
+  const supabase = await createSupabaseServerReadOnly();
+
+  // se você precisa do user aqui, pode ler assim:
+  const { data: { user } } = await supabase.auth.getUser();
+
+  // TODO: se usar o status do onboarding, chame sua função/endpoint aqui
+  // ex.: const status = await getOnboardingStatus();
+
+  return (
+    <div style={{padding:16}}>
+      <h1>Configurações</h1>
+      <p><strong>Usuária:</strong> {user?.email ?? "—"}</p>
+
+      {/* Renderiza o restante das configurações aqui */}
+    </div>
+  );
+}
