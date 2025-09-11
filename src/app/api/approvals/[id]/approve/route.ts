@@ -7,7 +7,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Param
   const { id } = await params; // Next 15.5: params é Promise
   try {
     const supabase = createSupabaseServerAction();
-
     const { data: { user }, error: userErr } = await supabase.auth.getUser();
     if (userErr || !user?.id) {
       return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
@@ -25,10 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Param
         comment,
       });
 
-    if (error) {
-      return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
-    }
-
+    if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
     return NextResponse.json({ ok: true, id });
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "internal_error";
