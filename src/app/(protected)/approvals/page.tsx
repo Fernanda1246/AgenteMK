@@ -20,7 +20,6 @@ export default async function Page({ searchParams }: { searchParams: { tab?: str
         </div>
       </div>
 
-      {/* @ts-expect-error Async Server Component */}
       <ApprovalsListServer tab={tab} />
     </div>
   );
