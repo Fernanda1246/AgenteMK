@@ -18,7 +18,7 @@ const fmt = (iso: string) =>
 export default async function ApprovalsListServer({ tab }: { tab: "pending"|"approved"|"rejected" }) {
   const supabase = await createSupabaseServerReadOnly();
 
-  // Base: todas campanhas do usuário (RLS cuida)
+  // Base: todas campanhas do usuÃ¡rio (RLS cuida)
   const { data } = await supabase
     .from("campaigns")
     .select("id, title, status, updated_at")
@@ -35,7 +35,7 @@ export default async function ApprovalsListServer({ tab }: { tab: "pending"|"app
     return <div className={styles.empty}>Nenhuma campanha {label}.</div>;
   }
 
-  // Para aprovadas/rejeitadas, carrega último comentário (se houver)
+  // Para aprovadas/rejeitadas, carrega Ãºltimo comentÃ¡rio (se houver)
   let comments: Record<string, Log | undefined> = {};
   if (tab !== "pending") {
     const ids = items.map(i => i.id);
@@ -45,7 +45,7 @@ export default async function ApprovalsListServer({ tab }: { tab: "pending"|"app
       .in("campaign_id", ids);
     for (const l of logs ?? []) {
       const k = (l as any).campaign_id as string;
-      // mantém o mais recente
+      // mantÃ©m o mais recente
       if (!comments[k] || new Date(l.created_at) > new Date(comments[k]!.created_at))
         comments[k] = { action: l.action as any, comment: l.comment, created_at: l.created_at };
     }
@@ -69,7 +69,7 @@ export default async function ApprovalsListServer({ tab }: { tab: "pending"|"app
 
           <h3 className={styles.title}>
             <Link className={styles.link} href={`/campaigns/${c.id}/edit`}>
-              {c.title || "(Sem título)"}
+              {c.title || "(Sem tÃ­tulo)"}
             </Link>
           </h3>
 
@@ -79,7 +79,7 @@ export default async function ApprovalsListServer({ tab }: { tab: "pending"|"app
                         <div className={styles.meta}>
               {(() => {
                 const cm = comments?.[c.id]?.comment as string | undefined;
-                return cm && cm.length > 0 ? <>Comentário: “{cm}”</> : <>Sem comentário.</>;
+                return cm && cm.length > 0 ? <>ComentÃ¡rio: â€œ{cm}â€</> : <>Sem comentÃ¡rio.</>;
               })()}
             </div>
           )}
