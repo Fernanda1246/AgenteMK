@@ -76,10 +76,11 @@ export default async function ApprovalsListServer({ tab }: { tab: "pending"|"app
           {tab === "pending" ? (
             <ApproveRejectClient id={c.id} />
           ) : (
-            <div className={styles.meta}>
-              {(comments[c.id]?.comment && comments[c.id]?.comment!.length > 0)
-                ? <>Comentário: “{comments[c.id]!.comment}”</>
-                : <>Sem comentário.</>}
+                        <div className={styles.meta}>
+              {(() => {
+                const cm = comments?.[c.id]?.comment as string | undefined;
+                return cm && cm.length > 0 ? <>Comentário: “{cm}”</> : <>Sem comentário.</>;
+              })()}
             </div>
           )}
         </li>
