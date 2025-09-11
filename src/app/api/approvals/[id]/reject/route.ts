@@ -4,7 +4,7 @@ import { createSupabaseServerAction } from "@/lib/supabaseServer";
 type Params = { id: string };
 
 export async function POST(req: NextRequest, { params }: { params: Promise<Params> }) {
-  const { id } = await params; // Next 15.5: params vem como Promise
+  const { id } = await params; // Next 15.5: params é Promise
   try {
     const supabase = createSupabaseServerAction();
 
@@ -16,7 +16,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Param
     const body = await req.json().catch(() => ({} as { comment?: string }));
     const comment = body?.comment ?? null;
 
-    // upsert simples: marca rejeitado
     const { error } = await supabase
       .from("approvals")
       .upsert({
