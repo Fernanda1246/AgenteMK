@@ -1,33 +1,27 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerAction } from "@/lib/supabaseServer";
 
-type Params = { id: string };
+// POST /api/approvals/[id]/approve
+export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params; // ⬅️ Next 15: params é Promise
+  const supabase = createSupabaseServerAction();
 
-export async function POST(req: NextRequest, { params }: { params: Promise<Params> }) {
-  const { id } = await params; // Next 15.5: params é Promise
-  try {
-    const supabase = createSupabaseServerAction();
-    const { data: { user }, error: userErr } = await supabase.auth.getUser();
-    if (userErr || !user?.id) {
-      return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
-    }
-
-    const body = await req.json().catch(() => ({} as { comment?: string }));
-    const comment = body?.comment ?? null;
-
-    const { error } = await supabase
-      .from("approvals")
-      .upsert({
-        campaign_id: id,
-        status: "approved",
-        reviewed_by: user.id,
-        comment,
-      });
-
-    if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
-    return NextResponse.json({ ok: true, id });
-  } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : "internal_error";
-    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
+  // Checa usuário logado
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user?.id) {
+    return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
+
+  // Marcar aprovação (ajuste nome da tabela/colunas conforme seu schema)
+  const { error } = await supabase
+    .from("approvals")
+    .update({ status: "approved", updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("user_id", user.id);
+
+  if (error) {
+    return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
+  }
+
+  return NextResponse.json({ ok: true, id });
 }
