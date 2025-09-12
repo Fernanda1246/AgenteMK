@@ -1,6 +1,7 @@
-import ButtonNewCampaign from "./ButtonNewCampaign";
-import CampaignListServer from "./CampaignListServer";
+﻿import ButtonNewCampaign from "./ButtonNewCampaign";
+
 import styles from "./campaigns.module.css";
+import ListSectionServer from "./ListSectionServer";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -30,8 +31,7 @@ export default async function Page({ searchParams }: { searchParams: { status?: 
         <ButtonNewCampaign />
       </div>
 
-      {/* @ts-expect-error Async Server Component */}
-      <CampaignListServer status={status} />
+      <ListSectionServer status={status} />
     </div>
   );
 }
