@@ -1,5 +1,4 @@
-﻿import styles from "./dashboard.module.css";
-export const dynamic = "force-dynamic";
+﻿ param($m) $m.Value + $importLine + "`r`n" export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function Dashboard() {
@@ -14,6 +13,7 @@ export default async function Dashboard() {
     </div>
   );
 }
+
 
 
 
