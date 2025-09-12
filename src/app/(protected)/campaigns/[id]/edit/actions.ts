@@ -1,9 +1,9 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerAction } from "@/lib/supabaseServer";
 
-/** Autosave de campo único */
+/** Autosave de campo Ãºnico */
 export async function updateCampaignField(formData: FormData) {
   const supabase = await createSupabaseServerAction();
 
@@ -31,4 +31,9 @@ export async function updateCampaignField(formData: FormData) {
 
   revalidatePath(`/campaigns/${id}/edit`);
   return { ok: true };
+}
+
+export async function updateCampaignFieldAction(formData: FormData): Promise<void> {
+  "use server";
+  await updateCampaignField(formData);
 }
