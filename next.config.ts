@@ -1,12 +1,12 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   typescript: {
-    // ⚠️ Ignora erros de TypeScript durante o build (Vercel)
+    // âš ï¸ Ignora erros de TypeScript durante o build (Vercel)
     ignoreBuildErrors: true,
   },
   eslint: {
-    // ⚠️ Ignora ESLint durante o build
+    // âš ï¸ Ignora ESLint durante o build
     ignoreDuringBuilds: true,
   },
 };
