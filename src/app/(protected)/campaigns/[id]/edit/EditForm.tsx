@@ -1,5 +1,4 @@
 ﻿"use client";
-import { updateCampaignField } from './actions';
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import styles from "./edit.module.css";
@@ -78,7 +77,7 @@ export default function EditForm({ campaign }: { campaign: Campaign }) {
       </div>
 
       {/* form “técnico” só para transportar id/field/value */}
-      <form ref={formRef} action={async (formData) => { "use server"; const _r = await updateCampaignField(formData); /* tratar erros se quiser */ }} className={styles.hidden}>
+      <form ref={formRef} action={updateCampaignField} className={styles.hidden}>
         <input type="hidden" name="id" defaultValue={campaign.id} />
         <input ref={fieldRef} type="hidden" name="field" />
         <input ref={valueRef} type="hidden" name="value" />
