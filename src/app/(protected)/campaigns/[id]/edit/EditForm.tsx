@@ -49,8 +49,7 @@ export default function EditForm({ campaign }: { campaign: Campaign }) {
     startTransition(async () => {
       try {
         const formData = new FormData(formRef.current);
-        const res = await updateCampaignField(formData);
-        setSaving(res.ok ? "saved" : "error");
+        await updateCampaignFieldAction(formData); setSaving("saved");
       } catch {
         setSaving("error");
       } finally {
@@ -140,4 +139,5 @@ export default function EditForm({ campaign }: { campaign: Campaign }) {
     </div>
   );
 }
+
 
